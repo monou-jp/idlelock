@@ -1,0 +1,22 @@
+{
+  "name": "idlelock",
+  "version": "1.0.0",
+  "description": "操作がないときに画面を隠す、共有端末向けライブラリ",
+  "main": "idlelock.js",
+  "unpkg": "idlelock.min.js",
+  "jsdelivr": "idlelock.min.js",
+  "files": [
+    "idlelock.js",
+    "idlelock.min.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monou-jp/idlelock.git"
+  },
+  "homepage": "https://monou-jp.github.io/idlelock/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause"
+}
