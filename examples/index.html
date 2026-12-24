@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IdleLock の見本</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><p><strong>IdleLock の見本</strong></p></header>
+<main>
+<h1>IdleLock の見本</h1>
+<p>手元で動きを確かめるための見本です。見本では、時間を短く（20秒）しています。</p>
+<ul class="list">
+  <li><a href="basic.html">基本</a> — <code>data-idlelock</code> だけで隠す。予告、すぐに隠すボタン、ショートカットキー</li>
+  <li><a href="verify.html">パスワードで戻す</a> — <code>data-idlelock-verify-url</code> でサーバに確かめる。3回間違えるとログアウト</li>
+  <li><a href="logout.html">自動でログアウト</a> — <code>data-idlelock-mode="logout"</code> で、POST のフォームを送る</li>
+  <li><a href="api.html">JavaScript から使う</a> — 一時停止、残り時間の表示、イベント</li>
+</ul>
+<div class="note">
+  <p>複数のタブで同じページを開くと、隠す・戻すが連動します。</p>
+  <p>パスワードやログアウトの見本は、<code>npm start</code>（<code>node examples/server.js</code>）で起動したサーバで開いてください。見本のパスワードは <code>demo</code> です。</p>
+</div>
+</main>
+</body>
+</html>

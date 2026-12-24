@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript から使う - 見本</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app"><p><strong>JavaScript から使う</strong>（見本）</p><p>残り <span id="left">-</span></p></header>
+<main>
+<h1>JavaScript から使う</h1>
+<p>動画の再生中や、長い処理の間は <code>IdleLock.pause()</code> で止められます。</p>
+<p>
+  <button type="button" id="pause">一時停止（pause）</button>
+  <button type="button" id="resume" class="sub">再開（resume）</button>
+  <button type="button" id="lock" class="sub">すぐに隠す（lock）</button>
+  <button type="button" id="reset" class="sub">状態を消す（reset）</button>
+</p>
+<h2>起きたこと</h2>
+<output id="log" aria-live="polite"></output>
+<h2>このページの書き方</h2>
+<pre><code>IdleLock.start({
+  timeout: 20, warn: 10,
+  onWarn: left =&gt; log('予告 あと' + left + '秒'),
+  onLock: e =&gt; log('隠した' + (e.remote ? '（別のタブから）' : '')),
+  onUnlock: e =&gt; log('戻した' + (e.remote ? '（別のタブから）' : ''))
+});
+setInterval(() =&gt; show(IdleLock.remaining()), 500);</code></pre>
+<p><a href="index.html">見本の一覧に戻る</a></p>
+</main>
+<script src="../idlelock.js"></script>
+<script>
+  var out = document.getElementById('log');
+  function log(s) { out.textContent += new Date().toLocaleTimeString() + ' ' + s + '\n'; out.scrollTop = out.scrollHeight; }
+  IdleLock.start({
+    timeout: 20, warn: 10,
+    onWarn: function (left) { log('予告 あと' + left + '秒'); },
+    onLock: function (e) { log('隠した' + (e.remote ? '（別のタブから）' : '')); },
+    onUnlock: function (e) { log('戻した' + (e.remote ? '（別のタブから）' : '')); }
+  });
+  setInterval(function () { document.getElementById('left').textContent = IdleLock.isPaused() ? '停止中' : IdleLock.remaining() + ' 秒'; }, 500);
+  document.getElementById('pause').onclick = function () { IdleLock.pause(); log('一時停止'); };
+  document.getElementById('resume').onclick = function () { IdleLock.resume(); log('再開'); };
+  document.getElementById('lock').onclick = function () { IdleLock.lock(); };
+  document.getElementById('reset').onclick = function () { IdleLock.reset(); log('状態を消した'); };
+</script>
+</body>
+</html>

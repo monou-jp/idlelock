@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif">
+  <title>時間の流れ: 最後の操作から数え、timeout − warn 秒で予告を出し、timeout 秒で画面を隠す。予告中に操作すれば数え直す</title>
+  <rect width="960" height="250" fill="#fff"/>
+  <!-- 帯 -->
+  <rect x="40" y="70" width="600" height="56" rx="6" fill="#e3eef3" stroke="#0b5c7a" stroke-width="1.5"/>
+  <rect x="640" y="70" width="150" height="56" fill="#fff1d6" stroke="#c98a00" stroke-width="1.5"/>
+  <rect x="790" y="70" width="130" height="56" rx="6" fill="#1d2b3a"/>
+  <rect x="790" y="70" width="10" height="56" fill="#1d2b3a"/>
+  <text x="340" y="104" text-anchor="middle" font-size="19" font-weight="700" fill="#0b5c7a">いつもどおり使える</text>
+  <text x="715" y="104" text-anchor="middle" font-size="19" font-weight="700" fill="#7a5200">予告</text>
+  <text x="855" y="104" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">隠す</text>
+  <!-- 目盛り -->
+  <g stroke="#526371" stroke-width="1.5">
+    <line x1="40" y1="134" x2="40" y2="150"/><line x1="640" y1="134" x2="640" y2="150"/><line x1="790" y1="134" x2="790" y2="150"/>
+  </g>
+  <g font-size="15" fill="#1b2a36" text-anchor="middle">
+    <text x="40" y="172">最後の操作</text>
+    <text x="640" y="172">timeout − warn 秒</text>
+    <text x="790" y="194">timeout 秒</text>
+  </g>
+  <g font-size="13" fill="#526371" text-anchor="middle">
+    <text x="640" y="192">（既定 270 秒）</text>
+    <text x="790" y="214">（既定 300 秒）</text>
+  </g>
+  <!-- 戻る矢印 -->
+  <path d="M715 64 C 715 22, 60 22, 46 62" fill="none" stroke="#c98a00" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M40 62 l12 -2 l-8 -9 z" fill="#c98a00"/>
+  <text x="380" y="30" text-anchor="middle" font-size="15" fill="#7a5200">予告中に、マウス・キー・タッチで操作すると数え直す（どのタブの操作でもよい）</text>
+  <text x="855" y="150" text-anchor="middle" font-size="13" fill="#526371">全タブを</text>
+  <text x="855" y="166" text-anchor="middle" font-size="13" fill="#526371">まとめて隠す</text>
+</svg>

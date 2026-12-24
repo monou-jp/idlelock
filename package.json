@@ -1,22 +1,51 @@
 {
   "name": "idlelock",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "操作がないときに画面を隠す、共有端末向けライブラリ",
+  "keywords": [
+    "idle",
+    "idle-timeout",
+    "screen-lock",
+    "session-timeout",
+    "auto-logout",
+    "inactivity",
+    "privacy",
+    "kiosk",
+    "shared-terminal"
+  ],
   "main": "idlelock.js",
+  "types": "idlelock.d.ts",
   "unpkg": "idlelock.min.js",
   "jsdelivr": "idlelock.min.js",
   "files": [
     "idlelock.js",
-    "idlelock.min.js"
+    "idlelock.min.js",
+    "idlelock.d.ts"
   ],
   "scripts": {
-    "test": "node --test"
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "test": "node --test test/unit/",
+    "test:e2e": "playwright test",
+    "test:all": "npm run check && npm test && npm run test:e2e",
+    "start": "node examples/server.js",
+    "screenshots": "node scripts/screenshots.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/idlelock.git"
   },
+  "bugs": {
+    "url": "https://github.com/monou-jp/idlelock/issues"
+  },
   "homepage": "https://monou-jp.github.io/idlelock/",
   "author": "門王 (https://monou.jp)",
-  "license": "BSD-3-Clause"
+  "license": "BSD-3-Clause",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "terser": "^5.51.4"
+  }
 }

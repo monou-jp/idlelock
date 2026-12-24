@@ -1,0 +1,29 @@
+/* 見本ページ用の見た目（IdleLock 本体には不要） */
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+header{background:var(--key);color:#fff;padding:.8rem 1.25rem}
+header a{color:#fff}
+header p{margin:0}
+.app{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.app form{margin:0}
+main{max-width:56rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1{font-size:1.5rem;margin:0 0 .5rem}
+h2{font-size:1.2rem;margin:2rem 0 .6rem}
+table{border-collapse:collapse;width:100%;margin:0 0 1rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left}
+th{background:var(--soft)}
+label{display:block;font-weight:700;margin:0 0 .8rem}
+input,textarea{display:block;width:100%;max-width:30rem;font:inherit;font-weight:400;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem}
+button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}
+button.sub{background:#fff;color:var(--key)}
+header button{background:#fff;color:var(--key);border-color:#fff;margin:0}
+.note{background:var(--soft);border-left:4px solid var(--key);padding:.6rem 1rem;margin:1rem 0}
+.note p{margin:.2rem 0}
+code{font-family:Consolas,Menlo,monospace;background:var(--soft);padding:.1em .35em;border-radius:.25em}
+pre{background:#16222c;color:#e8eef3;padding:.8rem 1rem;border-radius:.45rem;overflow:auto}
+pre code{background:none;padding:0}
+kbd{font-family:Consolas,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:.25em;padding:0 .3em;background:#fff}
+ul.list li{margin:.6rem 0}
+output{display:block;font-family:Consolas,Menlo,monospace;white-space:pre-wrap;background:var(--soft);padding:.6rem .8rem;min-height:6em;max-height:16em;overflow:auto}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f0a500;outline-offset:2px}

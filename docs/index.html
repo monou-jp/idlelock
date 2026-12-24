@@ -1,65 +1,366 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IdleLock | 操作がないときに画面を隠す、共有端末向けライブラリ</title><meta name="description" content="席を離れた端末の画面を、指定した時間で隠します。予告、複数タブの連動、パスワード確認、自動ログアウトに対応します。院内や窓口の端末で動かす業務システム向けです。"><link rel="canonical" href="https://monou-jp.github.io/idlelock/">
-<meta property="og:type" content="website"><meta property="og:title" content="IdleLock | 操作がないときに画面を隠す、共有端末向けライブラリ"><meta property="og:description" content="席を離れた端末の画面を、指定した時間で隠します。予告、複数タブの連動、パスワード確認、自動ログアウトに対応します。院内や窓口の端末で動かす業務システム向けです。"><meta property="og:url" content="https://monou-jp.github.io/idlelock/"><meta property="og:image" content="https://monou-jp.github.io/idlelock/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IdleLock | 操作がないときに画面を隠す、共有端末向けライブラリ</title>
+<meta name="description" content="席を離れた端末の画面を、指定した時間で隠す JavaScript ライブラリ。予告、複数タブの連動、パスワード確認、自動ログアウトに対応。病院・窓口・学校など、共有端末で動く業務システム向けです。">
+<link rel="canonical" href="https://monou-jp.github.io/idlelock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IdleLock | 操作がないときに画面を隠す、共有端末向けライブラリ">
+<meta property="og:description" content="席を離れた端末の画面を、指定した時間で隠します。予告、複数タブの連動、パスワード確認、自動ログアウトに対応。">
+<meta property="og:url" content="https://monou-jp.github.io/idlelock/">
+<meta property="og:image" content="https://monou-jp.github.io/idlelock/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5c7a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5c7a'/%3E%3Crect x='9' y='14' width='14' height='11' rx='2' fill='%23fff'/%3E%3Cpath d='M12 14v-3a4 4 0 0 1 8 0v3' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>document.addEventListener('DOMContentLoaded',function(){var $=function(i){return document.getElementById(i)},st=$('st');
-function run(o){IdleLock.start(Object.assign({timeout:15,warn:10},o));st.textContent='計測しています。何も触らずに待ってください。'}
-function stop(){IdleLock.stop();IdleLock.reset('default');st.textContent='止まっています。'}
-$('go').onclick=function(){run()};$('now').onclick=function(){run();IdleLock.lock()};$('end').onclick=stop;
-$('pw').onclick=function(){run({verify:function(p){return p==='demo'},onUnlock:function(){setTimeout(stop,0)}});IdleLock.lock()}});</script>
-<script src="idlelock.js" defer></script></head><body>
-<header class="top"><div class="w"><h1>IdleLock</h1><p class="t">操作がないときに画面を隠す、共有端末向けライブラリ</p><p>席を離れた端末の画面を、指定した時間で隠します。予告、複数タブの連動、パスワード確認、自動ログアウトに対応します。院内や窓口の端末で動かす業務システム向けです。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約9KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/idlelock">GitHub</a><a href="idlelock.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>ナースステーションや窓口の端末で、画面を開いたまま席を離れる</li><li>複数のタブを開いていても、まとめて隠したい</li><li>放置された画面を、自動でログアウトさせたい</li><li>自作の業務システムに、離席対策を後付けしたい</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（idlelock.js を置き、script を1行足す） → 時間を決める（body に data-idlelock=&quot;300&quot; と書く） → 自動で隠す（予告を出したあと、全タブの画面を隠す）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>15秒で隠す</h3><p>始めてから何も触らずに待つと、5秒後に予告が出て、15秒で隠れます。このページを2つのタブで開いて両方で始めると、連動します。</p></div><div class="live">
-<p>見本の内容: 患者 00123 見本 太郎さん 次回予約 1/8</p><label>メモ<input value="入力中の内容は消えません"></label><p class="ctl"><button type="button" id="go">15秒の計測を始める</button><button type="button" id="now">いますぐ隠す</button><button type="button" id="end">やめる</button></p><p id="st" aria-live="polite">止まっています。</p></div><pre><code>&lt;body data-idlelock=&quot;15&quot; data-idlelock-warn=&quot;10&quot;&gt;</code></pre></section>
-<section class="demo"><div><h3>パスワードを確認して戻す</h3><p>見本のパスワードは「demo」です。</p></div><div class="live"><button type="button" id="pw">確認ありで隠す</button>
-</div><pre><code>IdleLock.start({
-  timeout: 300,
-  verify: pw =&gt; fetch(&#x27;/relogin&#x27;, { method: &#x27;POST&#x27;, body: new URLSearchParams({ pw }) }).then(r =&gt; r.ok)
-});</code></pre></section>
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a;--key2:#084a63;--warn:#c98a00}
+*{box-sizing:border-box}html{scroll-padding-top:1rem;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--key)}
+img{max-width:100%;height:auto}
+/* 冒頭 */
+.top{background:var(--key);color:#fff}
+.top .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;align-items:center;padding-top:3rem;padding-bottom:3rem}
+.top h1{margin:0;font:700 3rem/1.15 inherit;letter-spacing:-.01em}
+.top .t{font-size:1.35rem;font-weight:700;margin:.6rem 0 .8rem}
+.top p{margin:0 0 .8rem}
+.top .meta{font-size:.92rem;opacity:.9}
+.top a{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.btn{display:inline-block;padding:.55rem 1.2rem;border-radius:.4rem;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.p{background:#fff;color:var(--key)!important}
+.hero{position:relative;border-radius:.6rem;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.hero img{display:block;width:100%}
+.hero .cap{position:absolute;inset:auto 0 0 0;padding:1.2rem 1rem .6rem;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:.85rem}
+/* 本文 */
+.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}
+.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.3rem;font-size:.93rem}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+h2{font-size:1.55rem;line-height:1.4;margin:3.5rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--soft)}
+h3{font-size:1.15rem;margin:1.8rem 0 .5rem}
+li{margin:.3rem 0}
+pre{margin:0 0 1rem;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}
+code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
+.lead{font-size:1.08rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.card{border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.1rem;background:#fff}
+.card h3{margin:0 0 .3rem;font-size:1.05rem}
+.card p{margin:0;color:var(--sub);font-size:.95rem}
+.card .ic{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--soft);color:var(--key);font-weight:700;margin-bottom:.4rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.split img{border-radius:.5rem;display:block}
+.photo figcaption{font-size:.8rem;color:var(--sub);margin-top:.3rem}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ba>div{border-radius:.5rem;padding:1rem 1.1rem}
+.ba .b{background:#fdf0ee;border:1px solid #f1c7c1}.ba .a{background:#eaf5ef;border:1px solid #b9dcc7}
+.ba h3{margin:0 0 .4rem;font-size:1rem}.ba ul{margin:0;padding-left:1.2rem}
+.scroll,.shot{overflow-x:auto}
+.flow{width:100%;min-width:42rem;display:block}
+figure{margin:0 0 2rem}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.shots figcaption{font-weight:700;margin-bottom:.4rem}
+.shots img{display:block;border:1px solid var(--line);border-radius:.5rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:0 0 1rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--soft);white-space:nowrap}
+td:first-child{white-space:nowrap}
+.note{background:#fff8e6;border-left:4px solid var(--warn);padding:.8rem 1rem;margin:1rem 0;border-radius:0 .4rem .4rem 0}
+.note p{margin:.2rem 0}
+.tip{background:var(--soft);border-left:4px solid var(--key);padding:.8rem 1rem;margin:1rem 0;border-radius:0 .4rem .4rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin:1.2rem 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--key);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+details{border:1px solid var(--line);border-radius:.4rem;padding:.6rem 1rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6rem 0 .2rem}
+/* デモ */
+.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}
+.demo>div{padding:1.1rem 1.25rem}
+.demo>.live{border-top:1px solid var(--line);background:#fbfcfd}
+.demo h3{margin:0 0 .3rem}
+.demo p{margin:.2rem 0 .8rem}
+.demo pre{border-radius:0;margin:0}
+.live label{display:block;margin:0 0 .8rem;font-weight:700}
+.live input{display:block;width:100%;max-width:26rem;font:inherit;font-weight:400;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem}
+.ctl{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center}
+.ctl button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
+.ctl button.p{background:var(--key);color:#fff}
+#st{font-weight:700}
+kbd{font-family:Consolas,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:.25em;padding:0 .3em;background:#fff}
+footer{margin-top:4rem;padding-top:1.5rem;padding-bottom:2.5rem;border-top:1px solid var(--line);color:var(--sub);font-size:.9rem}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+@media(max-width:52rem){
+  .top .w{grid-template-columns:1fr;padding-top:2rem;padding-bottom:2rem}.top h1{font-size:2.3rem}
+  .lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem}
+  .split,.shots,.ba{grid-template-columns:1fr}
+}
+</style>
+<script src="idlelock.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (i) { return document.getElementById(i); }, st = $('st'), timer;
+  function show() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      var r = IdleLock.remaining();
+      if (r === null) { st.textContent = '止まっています。'; clearInterval(timer); }
+      else if (IdleLock.isLocked()) st.textContent = '隠しています。';
+      else if (IdleLock.isPaused()) st.textContent = '一時停止中です。';
+      else st.textContent = 'あと ' + r + ' 秒で隠します。何も触らずに待ってください。';
+    }, 250);
+  }
+  function run(o) {
+    IdleLock.reset('docs-demo');
+    IdleLock.start(Object.assign({ timeout: 15, warn: 10, scope: 'docs-demo', hotkey: 'Ctrl+Alt+L' }, o));
+    show();
+  }
+  function stop() { IdleLock.stop(); IdleLock.reset('docs-demo'); st.textContent = '止まっています。'; }
+  $('go').onclick = function () { run(); };
+  $('now').onclick = function () { run(); IdleLock.lock(); };
+  $('pause').onclick = function () { if (IdleLock.remaining() === null) run(); IdleLock.pause(); };
+  $('resume').onclick = function () { IdleLock.resume(); };
+  $('end').onclick = stop;
+  $('pw').onclick = function () {
+    run({ verify: function (p) { return new Promise(function (ok) { setTimeout(function () { ok(p === 'demo'); }, 400); }); }, onUnlock: function () { setTimeout(stop, 0); } });
+    IdleLock.lock();
+  };
+});
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <div>
+      <h1>IdleLock</h1>
+      <p class="t">操作がないときに画面を隠す、<br>共有端末向けライブラリ</p>
+      <p>席を離れた端末の画面を、指定した時間で隠します。予告、複数タブの連動、パスワード確認、自動ログアウトに対応。病院や窓口、学校など、何人もで使う端末の業務システムに、<strong>script を1行足すだけ</strong>で組み込めます。</p>
+      <p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約14KB・gzip 約6KB） / BSD 3-Clause / v1.1.0</p>
+      <div class="btns"><a class="btn p" href="#demo">この場で試す</a><a class="btn" href="#start">導入する</a><a class="btn" href="https://github.com/monou-jp/idlelock">GitHub</a></div>
+    </div>
+    <figure class="hero" style="margin:0"><img src="img/photo-desk.jpg" width="1200" height="800" alt="窓際の机に、ノートパソコンが開いたまま置かれ、椅子は空いている"><figcaption class="cap">開いたままの画面は、誰でも見られる</figcaption></figure>
+  </div>
+</header>
 
-<h2 id="screen">画面の例</h2><figure><figcaption>隠す前の予告</figcaption><div class="shot js"><img src="img/warn.png" alt="隠す前の予告" loading="lazy"></div></figure><figure><figcaption>隠したときの画面</figcaption><div class="shot js"><img src="img/lock.png" alt="隠したときの画面" loading="lazy"></div></figure><figure><figcaption>パスワードを確認する場合</figcaption><div class="shot js"><img src="img/verify.png" alt="パスワードを確認する場合" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li><code>&lt;body data-idlelock="300"&gt;</code> だけで動く</li><li>隠す前に残り秒数を予告し、続けて操作すれば取り消せる</li><li>同じシステムを開いている全タブで連動する</li><li>スリープ中の時間も数えるので、復帰直後に前の画面を触れない</li><li>再読み込みや新しいタブを開いても、隠した状態が続く</li><li>タブの題名も差し替え、印刷もできなくする</li><li>サーバでパスワードを確認してから戻す、ログアウトする、も選べる</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="idlelock.min.js" download>idlelock.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;body data-idlelock=&quot;300&quot; data-idlelock-warn=&quot;30&quot;&gt;
-  &lt;button data-idlelock-now&gt;席を離れる&lt;/button&gt;
-  &lt;script src=&quot;idlelock.js&quot; defer&gt;&lt;/script&gt;
+<div class="w lay">
+<nav class="toc" aria-label="目次">
+  <a href="#problem">困りごと</a><a href="#what">IdleLock とは</a><a href="#use">使う場面</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から</a><a href="#server">サーバ側の準備</a><a href="#security">セキュリティ</a><a href="#faq">よくある質問</a><a href="#env">動作環境</a>
+</nav>
+<main>
+
+<h2 id="problem">こんなことで困っていませんか</h2>
+<div class="split">
+  <div>
+    <p class="lead">共有の端末では、呼ばれて席を立ったとき、画面が<strong>開いたまま</strong>になりがちです。</p>
+    <ul>
+      <li>ナースステーションや診察室で、患者さんの情報が出たまま席を離れる</li>
+      <li>窓口や受付で、来客から画面が見える位置に端末がある</li>
+      <li>前の人がログインしたままの画面で、次の人が操作してしまう</li>
+      <li>OS の画面ロックは、共有アカウントや運用の都合で使いにくい</li>
+      <li>自作・既存の業務システムに、あとから離席対策を足したい</li>
+    </ul>
+  </div>
+  <figure class="photo" style="margin:0"><img src="img/photo-clinic.jpg" width="1200" height="800" alt="診察室の机に、モニターとキーボードが置かれ、椅子は空いている" loading="lazy"><figcaption>人が席を離れた診察室。画面に情報が出たままになりやすい</figcaption></figure>
+</div>
+
+<h2 id="what">IdleLock とは</h2>
+<p class="lead">Web の業務システムに読み込むだけで、<strong>しばらく操作がない画面を自動で隠す</strong> JavaScript ライブラリです。</p>
+<div class="ba">
+  <div class="b"><h3>これまで</h3><ul><li>離席のたびに、手でログアウトや画面ロック</li><li>忘れると、画面が出たまま</li><li>タブを何枚も開いていると、全部は閉じきれない</li></ul></div>
+  <div class="a"><h3>IdleLock を入れると</h3><ul><li>決めた時間で、全タブの画面を自動で隠す</li><li>隠す前に予告するので、作業中に急に消えない</li><li>戻すときにパスワードを求めたり、自動でログアウトしたりもできる</li></ul></div>
+</div>
+<h3>使い方の流れ</h3>
+<div class="scroll"><img class="flow" src="img/flow.svg" width="960" height="170" alt="1 読み込む（idlelock.js を置き、script を1行足す） → 2 時間を決める（body に data-idlelock=&quot;300&quot; と書く） → 3 自動で隠す（予告を出したあと、全タブの画面を隠す）"></div>
+<h3>時間の流れ</h3>
+<div class="scroll"><img class="flow" src="img/timeline.svg" width="960" height="250" alt="最後の操作から数え、timeout − warn 秒（既定270秒）で予告を出し、timeout 秒（既定300秒）で全タブを隠す。予告中に操作すれば数え直す"></div>
+
+<h2 id="use">使う場面</h2>
+<div class="cards">
+  <div class="card"><div class="ic" aria-hidden="true">医</div><h3>病院・診療所</h3><p>ナースステーション、診察室、薬局の端末。電子カルテ周辺の自作システムに。</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">窓</div><h3>窓口・受付</h3><p>市役所や銀行、ホテルのフロントなど、来客から画面が見える場所に。</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">校</div><h3>学校・職員室</h3><p>成績や個人情報を扱う校務システムを、共有の端末で開くときに。</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">場</div><h3>工場・倉庫・店舗</h3><p>何人もが交代で使う端末で、前の人の画面のまま操作されるのを防ぐ。</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">社</div><h3>社内の業務システム</h3><p>フリーアドレスのオフィスや、会議室に置いた端末に。</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">展</div><h3>展示・案内の端末</h3><p>放置された入力途中の画面を、次の人が来る前に隠す。</p></div>
+</div>
+
+<h2 id="demo">この場で試す</h2>
+<section class="demo">
+  <div><h3>15秒で隠す</h3><p>始めてから何も触らずに待つと、5秒後に予告が出て、15秒で隠れます。このページを2つのタブで開いて両方で始めると、連動します。<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> でも、すぐに隠せます。</p></div>
+  <div class="live">
+    <p>見本の内容: 患者 00123 見本 太郎さん 次回予約 1/8</p>
+    <label>メモ<input value="入力中の内容は消えません"></label>
+    <p class="ctl"><button type="button" class="p" id="go">15秒の計測を始める</button><button type="button" id="now">いますぐ隠す</button><button type="button" id="pause">一時停止</button><button type="button" id="resume">再開</button><button type="button" id="end">やめる</button></p>
+    <p id="st" aria-live="polite">止まっています。</p>
+  </div>
+  <pre><code>&lt;body data-idlelock=&quot;15&quot; data-idlelock-warn=&quot;10&quot; data-idlelock-hotkey=&quot;Ctrl+Alt+L&quot;&gt;</code></pre>
+</section>
+<section class="demo">
+  <div><h3>パスワードを確かめて戻す</h3><p>見本のパスワードは「demo」です。違うパスワードや、空のままでは戻せません。</p></div>
+  <div class="live"><p class="ctl"><button type="button" class="p" id="pw">確認ありで隠す</button></p></div>
+  <pre><code>&lt;body data-idlelock=&quot;300&quot; data-idlelock-verify-url=&quot;/api/verify&quot;&gt;</code></pre>
+</section>
+<div class="tip"><p>ログアウトやサーバでの確認も含めて手元で試すには、リポジトリを取得して <code>npm start</code> を実行し、<code>http://localhost:8080/examples/</code> を開いてください（<a href="#start">導入のしかた</a>）。</p></div>
+
+<h2 id="screen">画面の例</h2>
+<div class="shots">
+  <figure><figcaption>隠す前の予告</figcaption><img src="img/warn.png" width="1600" height="832" alt="画面下に「操作がないため、あと 8 秒で画面を隠します。」と「操作を続ける」ボタンが出ている" loading="lazy"></figure>
+  <figure><figcaption>隠したときの画面</figcaption><img src="img/lock.png" width="1600" height="832" alt="紺色の画面に「離席中」「09:00 から隠しています」と「画面を戻す」ボタン" loading="lazy"></figure>
+  <figure><figcaption>パスワードを確かめる場合</figcaption><img src="img/verify.png" width="1600" height="832" alt="パスワード入力欄と「確認できませんでした。もう一度入力してください。」の表示" loading="lazy"></figure>
+  <figure><figcaption>自動でログアウトする場合</figcaption><img src="img/logout.png" width="1600" height="832" alt="「操作がなかったため、ログアウトしました。」の表示" loading="lazy"></figure>
+</div>
+
+<h2 id="feat">できること</h2>
+<div class="cards">
+  <div class="card"><h3>1行で動く</h3><p><code>&lt;body data-idlelock="300"&gt;</code> と script の読み込みだけ。JavaScript を書かなくても使えます。</p></div>
+  <div class="card"><h3>予告してから隠す</h3><p>残り秒数を出し、操作すれば取り消し。読み上げソフトにも伝えます。</p></div>
+  <div class="card"><h3>全タブで連動</h3><p>どのタブで操作しても延長。隠す・戻すも全タブまとめて。</p></div>
+  <div class="card"><h3>スリープにも強い</h3><p>スリープ中の時間も数え、復帰直後に前の画面を触らせません。</p></div>
+  <div class="card"><h3>再読み込みでも隠したまま</h3><p>新しいタブを開いても、隠した状態が続きます。</p></div>
+  <div class="card"><h3>題名と印刷も隠す</h3><p>タブの題名を差し替え、印刷しても内容が出ません。</p></div>
+  <div class="card"><h3>パスワードで戻す</h3><p>サーバで確かめてから戻す。続けて間違えたらログアウト。</p></div>
+  <div class="card"><h3>自動でログアウト</h3><p>URL へ移るか、POST のフォームを送ってログアウト。</p></div>
+  <div class="card"><h3>セッション延長</h3><p>操作中は最短60秒おきにサーバへ知らせ、作業中に切れないように。</p></div>
+  <div class="card"><h3>すぐに隠す</h3><p>「席を離れる」ボタンや、ショートカットキーで。</p></div>
+  <div class="card"><h3>一時停止</h3><p>動画の再生中や長い処理の間は、隠さないようにできます。</p></div>
+  <div class="card"><h3>入力は消えない</h3><p>画面を隠すだけなので、書きかけの内容はそのまま残ります。</p></div>
+</div>
+<p>このほか、英語の文言（<code>lang: 'en'</code>）、色の変更（CSS 変数）、TypeScript の型定義にも対応しています。</p>
+
+<h2 id="start">導入のしかた</h2>
+<h3>1. ファイルを置く</h3>
+<p>次のどれかで用意します。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p>
+<ul>
+  <li><a href="idlelock.min.js" download>idlelock.min.js</a> をダウンロードして、サイトの中に置く</li>
+  <li>npm: <code>npm install github:monou-jp/idlelock</code></li>
+  <li>CDN: <code>https://cdn.jsdelivr.net/gh/monou-jp/idlelock@1.1.0/idlelock.min.js</code></li>
+</ul>
+<h3>2. HTML に書く</h3>
+<pre><code>&lt;body data-idlelock=&quot;300&quot; data-idlelock-warn=&quot;30&quot;&gt;
+  &lt;button data-idlelock-now&gt;席を離れる&lt;/button&gt;   &lt;!-- 任意: 押すとすぐに隠す --&gt;
+  ...
+  &lt;script src=&quot;idlelock.min.js&quot; defer&gt;&lt;/script&gt;
 &lt;/body&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/idlelock@1.0.0/idlelock.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-idlelock</code> / <code>timeout</code></td><td><code>300</code></td><td>隠すまでの秒数（5以上）</td></tr><tr><td><code>data-idlelock-warn</code> / <code>warn</code></td><td><code>30</code></td><td>何秒前から予告するか。<code>0</code> で予告なし</td></tr><tr><td><code>data-idlelock-mode</code> / <code>mode</code></td><td><code>cover</code></td><td><code>logout</code>: ログアウトする</td></tr><tr><td><code>data-idlelock-logout-url</code> / <code>logoutUrl</code></td><td>なし</td><td>ログアウト後に移るURL</td></tr><tr><td><code>data-idlelock-logout-form</code> / <code>logoutForm</code></td><td>なし</td><td>POSTでログアウトするフォームのセレクタ</td></tr><tr><td><code>data-idlelock-scope</code> / <code>scope</code></td><td><code>default</code></td><td>同じ名前のタブどうしで連動する</td></tr><tr><td><code>data-idlelock-now</code>（button）</td><td>なし</td><td>押すとすぐに隠す</td></tr><tr><td><code>verify</code></td><td>なし</td><td><code>password =&gt; true / Promise</code>。指定するとパスワードを求める</td></tr><tr><td><code>onActivity</code></td><td>なし</td><td>操作があったときに最短60秒おきに呼ぶ。サーバのセッション延長に</td></tr><tr><td><code>onLock</code> <code>onUnlock</code> <code>onWarn</code></td><td>なし</td><td>それぞれの時点で呼ぶ</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>IdleLock.start({
+<p>これで、5分（300秒）操作がなければ、30秒前に予告を出して画面を隠します。</p>
+<h3>3. 必要に応じて、パスワードやログアウトを足す</h3>
+<pre><code>&lt;!-- 戻すときにパスワードを確かめ、3回間違えたらログアウト --&gt;
+&lt;body data-idlelock=&quot;300&quot;
+      data-idlelock-verify-url=&quot;/api/verify&quot;
+      data-idlelock-max-attempts=&quot;3&quot;
+      data-idlelock-logout-url=&quot;/logout&quot;
+      data-idlelock-ping-url=&quot;/api/ping&quot;&gt;
+
+&lt;!-- 隠すかわりに、POST のフォームでログアウト --&gt;
+&lt;body data-idlelock=&quot;600&quot; data-idlelock-mode=&quot;logout&quot; data-idlelock-logout-form=&quot;#logout&quot;&gt;
+  &lt;form id=&quot;logout&quot; method=&quot;post&quot; action=&quot;/logout&quot;&gt;...&lt;/form&gt;</code></pre>
+<h3>4. ログインした直後に、前の利用者の状態を消す</h3>
+<pre><code>IdleLock.reset();</code></pre>
+
+<h3>手元で見本を動かす</h3>
+<p>Node.js 18 以降があれば、依存ライブラリなしで見本のサーバを起動できます。</p>
+<pre><code>git clone https://github.com/monou-jp/idlelock.git
+cd idlelock
+npm start        # → http://localhost:8080/examples/  （見本のパスワード: demo）</code></pre>
+
+<h2 id="options">指定できる項目</h2>
+<p>HTML の <code>data-*</code> 属性（<code>body</code> に書く）か、<code>IdleLock.start({...})</code> の項目で指定します。</p>
+<div class="scroll"><table>
+<thead><tr><th>data 属性</th><th>JavaScript</th><th>既定値</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>data-idlelock</code></td><td><code>timeout</code></td><td><code>300</code></td><td>隠すまでの秒数（5以上）</td></tr>
+<tr><td><code>data-idlelock-warn</code></td><td><code>warn</code></td><td><code>30</code></td><td>何秒前から予告するか。<code>0</code> で予告なし</td></tr>
+<tr><td><code>data-idlelock-mode</code></td><td><code>mode</code></td><td><code>cover</code></td><td><code>cover</code>: 画面を隠す / <code>logout</code>: ログアウトする</td></tr>
+<tr><td><code>data-idlelock-logout-url</code></td><td><code>logoutUrl</code></td><td>なし</td><td>ログアウトで移るURL</td></tr>
+<tr><td><code>data-idlelock-logout-form</code></td><td><code>logoutForm</code></td><td>なし</td><td>POST でログアウトするフォームのセレクタ</td></tr>
+<tr><td><code>data-idlelock-verify-url</code></td><td><code>verifyUrl</code></td><td>なし</td><td>パスワードを POST して確かめるURL（同じオリジンのみ）。2xx で戻す</td></tr>
+<tr><td><code>data-idlelock-verify-field</code></td><td><code>verifyField</code></td><td><code>password</code></td><td><code>verifyUrl</code> に送る項目名</td></tr>
+<tr><td>—</td><td><code>verify</code></td><td>なし</td><td><code>password =&gt; true / Promise</code>。自分で確かめる関数</td></tr>
+<tr><td><code>data-idlelock-max-attempts</code></td><td><code>maxAttempts</code></td><td><code>0</code></td><td>続けて何回間違えたらログアウトするか（<code>logoutUrl</code> か <code>logoutForm</code> が必要）</td></tr>
+<tr><td><code>data-idlelock-ping-url</code></td><td><code>pingUrl</code></td><td>なし</td><td>操作中、最短60秒おきに POST するURL（セッション延長に）</td></tr>
+<tr><td><code>data-idlelock-hotkey</code></td><td><code>hotkey</code></td><td>なし</td><td>すぐに隠すキー（例: <code>Ctrl+Alt+L</code>）</td></tr>
+<tr><td><code>data-idlelock-count-closed</code></td><td><code>countClosed</code></td><td><code>false</code></td><td>全タブを閉じていた時間も数える</td></tr>
+<tr><td><code>data-idlelock-scope</code></td><td><code>scope</code></td><td><code>default</code></td><td>同じ名前のタブどうしで連動する</td></tr>
+<tr><td><code>data-idlelock-lang</code></td><td><code>lang</code></td><td><code>ja</code></td><td>文言の言語（<code>ja</code> / <code>en</code>）</td></tr>
+<tr><td><code>data-idlelock-now</code></td><td>—</td><td>—</td><td>この属性を付けたボタンを押すと、すぐに隠す</td></tr>
+<tr><td>—</td><td><code>onLock</code> <code>onUnlock</code> <code>onWarn</code> <code>onActivity</code></td><td>なし</td><td>それぞれの時点で呼ぶ関数。<code>onActivity</code> は最短60秒おき</td></tr>
+</tbody></table></div>
+<details><summary>文言を変える</summary>
+<p><code>title</code>・<code>message</code>・<code>verifyMessage</code>・<code>logoutMessage</code>・<code>resume</code>・<code>maskTitle</code>・<code>warnText</code>（<code>{sec}</code> が秒数）・<code>stay</code>・<code>passwordLabel</code>・<code>wrong</code>・<code>empty</code>・<code>sinceText</code>（<code>{time}</code> が時刻。空文字で出さない）を指定できます。</p>
+<pre><code>IdleLock.start({ title: '休憩中', warnText: 'あと {sec} 秒で隠します' });</code></pre>
+</details>
+<details><summary>色を変える</summary>
+<pre><code>:root { --idlelock-bg: #2b2b2b; --idlelock-fg: #fff; }</code></pre>
+</details>
+<details><summary>JavaScript で設定してから自動で始める</summary>
+<pre><code>&lt;script&gt;window.IDLELOCK_CONFIG = { verify: pw =&gt; myCheck(pw) };&lt;/script&gt;
+&lt;script src=&quot;idlelock.min.js&quot; defer&gt;&lt;/script&gt;
+&lt;!-- autoInit: false で自動で始めない。true で data-idlelock がなくても始める --&gt;</code></pre>
+</details>
+
+<h2 id="api">JavaScript から使う</h2>
+<pre><code>IdleLock.start({
   timeout: 300,
-  verify: async pw =&gt; (await fetch(&#x27;/relogin&#x27;, { method: &#x27;POST&#x27;, body: new URLSearchParams({ pw }) })).ok,
-  onActivity: () =&gt; fetch(&#x27;/ping&#x27;)
+  verify: async pw =&gt; (await fetch('/relogin', { method: 'POST', body: new URLSearchParams({ pw }) })).ok,
+  onActivity: () =&gt; fetch('/ping', { method: 'POST' })
 });
 
-IdleLock.lock(); IdleLock.unlock(); IdleLock.isLocked(); IdleLock.stop();
-IdleLock.reset();     // ログイン直後に呼び、前の利用者の状態を消す</code></pre>
-<h2 id="notes">注意点</h2><ul><li><strong>画面を隠すための道具で、セキュリティの境界にはなりません。</strong> 開発者ツールを使えば外せます。サーバ側のセッション期限と、OSの画面ロックを必ず併用してください。</li><li><code>verify</code> なしの <code>cover</code> は、押すだけで戻せます。のぞき見の防止が目的です。</li><li><code>verify</code> は必ずサーバで確認し、試行回数もサーバ側で制限してください。</li><li>全タブを閉じて開き直したときは、開いた時点から数え直します。長時間の放置はサーバ側の期限で止めてください。</li><li>入力中の内容は残ります。<code>logout</code> を使う場合は DraftKeep との併用が便利です。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+document.addEventListener('idlelock:lock', e =&gt; console.log('隠した', e.detail));</code></pre>
+<div class="scroll"><table>
+<thead><tr><th>関数</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>start(options)</code></td><td>始める（動いていれば止めてから）</td></tr>
+<tr><td><code>stop()</code></td><td>止める。隠していれば戻す</td></tr>
+<tr><td><code>lock()</code> / <code>unlock()</code></td><td>すぐに隠す / 戻す</td></tr>
+<tr><td><code>pause()</code> / <code>resume()</code></td><td>一時停止 / 再開（動画の再生中や長い処理の間に）</td></tr>
+<tr><td><code>touch()</code></td><td>操作があったことにする</td></tr>
+<tr><td><code>reset(scope?)</code></td><td>保存した状態を消す。ログイン直後に呼ぶ</td></tr>
+<tr><td><code>remaining()</code></td><td>隠すまでの残り秒数</td></tr>
+<tr><td><code>isLocked()</code> / <code>isPaused()</code></td><td>隠しているか / 一時停止中か</td></tr>
+</tbody></table></div>
+<p>イベント: <code>idlelock:warn</code>・<code>idlelock:lock</code>・<code>idlelock:unlock</code>（<code>document</code> で受け取る）</p>
+
+<h2 id="server">サーバ側の準備</h2>
+<p><code>verifyUrl</code>・<code>pingUrl</code> を使う場合は、サーバに次の窓口を用意します。見本は <a href="https://github.com/monou-jp/idlelock/blob/main/examples/server.js">examples/server.js</a> にあります。</p>
+<div class="scroll"><table>
+<thead><tr><th>窓口</th><th>受け取るもの</th><th>返すもの</th></tr></thead>
+<tbody>
+<tr><td><code>POST verifyUrl</code></td><td>フォーム形式の <code>password</code>。Cookie（同じオリジン）。<code>&lt;meta name="csrf-token"&gt;</code> があれば <code>X-CSRF-Token</code> ヘッダ</td><td>正しければ 2xx、違えば 401 など。<strong>試行回数の制限</strong>もここで行う</td></tr>
+<tr><td><code>POST pingUrl</code></td><td>Cookie と <code>X-CSRF-Token</code></td><td>セッションの期限を延ばし、204 など</td></tr>
+<tr><td><code>logoutUrl</code> / <code>logoutForm</code></td><td>—</td><td>セッションを破棄して、ログイン画面へ</td></tr>
+</tbody></table></div>
+
+<h2 id="security">セキュリティの考え方</h2>
+<div class="note">
+<p><strong>IdleLock は「画面を隠す」道具で、セキュリティの境界にはなりません。</strong>端末を操作できる人が、開発者ツールなどで意図的に外すことは防げません。</p>
+</div>
+<ul>
+  <li>サーバ側のセッション期限を必ず設定してください。IdleLock の <code>timeout</code> より少し長めが目安です</li>
+  <li>OS の画面ロックとも組み合わせてください</li>
+  <li><code>verify</code> なしの <code>cover</code> は、押すだけで戻せます。のぞき見の防止が目的です</li>
+  <li><code>verifyUrl</code> は同じオリジンのURLしか指定できません。パスワードはサーバで確かめ、試行回数もサーバ側で制限してください（<code>maxAttempts</code> は画面側の補助です）</li>
+  <li>同じ <code>scope</code> のタブは連動します。パスワードなしのページと、パスワードありのページで <code>scope</code> を分けてください</li>
+  <li>画面に出す文字はすべて <code>textContent</code> で入れており、文言の指定から HTML は差し込まれません</li>
+  <li>保存領域（localStorage）には、時刻と状態だけを書きます。パスワードや画面の内容は保存しません</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+<details><summary>動画を見ている間や、長いアップロードの途中で隠れてしまいます</summary><p><code>IdleLock.pause()</code> で一時停止し、終わったら <code>IdleLock.resume()</code> を呼んでください。一時停止中は、ほかのタブも隠れません。</p></details>
+<details><summary>自動でスクロールする画面（ログ表示など）でも、時間は延びますか</summary><p>延びません。マウス・キー・タッチ・ホイールなど、人の操作だけを数えます。スクリプトから送った操作や、画面が動いただけのマウスの動きは数えません。</p></details>
+<details><summary>サーバのセッションが、作業中に切れてしまいます</summary><p><code>data-idlelock-ping-url</code>（または <code>onActivity</code>）で、操作中にサーバへ知らせ、セッションを延ばしてください。</p></details>
+<details><summary>ブラウザを閉じて開き直すと、数え直しになります</summary><p><code>data-idlelock-count-closed</code> を付けると、閉じていた時間も数え、開いた時点で時間切れならすぐに隠します。ログイン直後に <code>IdleLock.reset()</code> を呼んでください。</p></details>
+<details><summary>React や Vue などでも使えますか</summary><p>使えます。<code>window.IDLELOCK_CONFIG = { autoInit: false }</code> にして、画面を出したときに <code>IdleLock.start()</code>、ログアウトのときに <code>IdleLock.stop()</code> を呼んでください。TypeScript の型定義（<code>idlelock.d.ts</code>）もあります。</p></details>
+<details><summary>隠した画面のデザインを変えたい</summary><p>CSS 変数 <code>--idlelock-bg</code>・<code>--idlelock-fg</code> で色を、<code>.idlelock</code>・<code>.idlelock-warn</code> のクラスで細かい見た目を変えられます。</p></details>
+
+<h2 id="env">動作環境</h2>
+<p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。自動テストは Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
+
+</main>
+</div>
+<footer class="w">
+  <p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a> / <a href="https://github.com/monou-jp/idlelock">GitHub</a></p>
+  <p>写真: <a href="https://unsplash.com/photos/an-empty-office-desk-in-front-of-a-window-HsMVmGngmWM">Jon Tyson</a>、<a href="https://unsplash.com/photos/modern-office-with-desk-chairs-and-computer-bdeLBIPYUrE">Irshad Pathan</a>（<a href="https://unsplash.com/license">Unsplash License</a>）</p>
+</footer>
+</body>
+</html>

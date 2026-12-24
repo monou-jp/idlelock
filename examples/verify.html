@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カルテ - 見本</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- 戻すときに /api/verify へパスワードを POST して確かめる。3回間違えたら #logout のフォームを送る -->
+<body data-idlelock="20" data-idlelock-warn="10"
+      data-idlelock-verify-url="/api/verify"
+      data-idlelock-max-attempts="3"
+      data-idlelock-logout-form="#logout"
+      data-idlelock-ping-url="/api/ping">
+<header class="app"><p><strong>カルテ</strong>（見本）</p>
+  <form id="logout" method="post" action="/api/logout"><button type="button" data-idlelock-now>席を離れる</button> <button type="submit">ログアウト</button></form>
+</header>
+<main>
+<h1>見本 太郎さん（00123）</h1>
+<p>画面を戻すには、パスワード（見本では <code>demo</code>）が必要です。3回間違えると、ログアウトします。</p>
+<div class="note">この見本は <code>npm start</code> で起動したサーバで開いてください。ファイルを直接開くと、パスワードを確かめられません。</div>
+<h2>所見</h2>
+<p>見本の文章です。血圧 128/82。次回予約 1月8日。</p>
+<label>記載<textarea rows="4"></textarea></label>
+<p><a href="index.html">見本の一覧に戻る</a></p>
+</main>
+<script src="../idlelock.js" defer></script>
+</body>
+</html>

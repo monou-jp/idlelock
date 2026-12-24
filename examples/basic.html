@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>受付一覧 - 見本</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- 20秒操作がなければ隠す。10秒前から予告。Ctrl+Alt+L ですぐに隠す -->
+<body data-idlelock="20" data-idlelock-warn="10" data-idlelock-hotkey="Ctrl+Alt+L">
+<header class="app"><p><strong>受付一覧</strong>（見本）</p><button type="button" data-idlelock-now>席を離れる</button></header>
+<main>
+<h1>本日の受付</h1>
+<p>20秒なにも操作しないと、10秒前に予告が出て、画面が隠れます。<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> か「席を離れる」で、すぐに隠せます。</p>
+<table>
+  <thead><tr><th>番号</th><th>氏名</th><th>受付時刻</th><th>状態</th></tr></thead>
+  <tbody>
+    <tr><td>00123</td><td>見本 太郎</td><td>9:05</td><td>診察中</td></tr>
+    <tr><td>00124</td><td>見本 花子</td><td>9:12</td><td>待合</td></tr>
+    <tr><td>00125</td><td>見本 次郎</td><td>9:20</td><td>会計待ち</td></tr>
+  </tbody>
+</table>
+<label>メモ<textarea rows="3">入力中の内容は、隠しても消えません</textarea></label>
+<p><a href="index.html">見本の一覧に戻る</a></p>
+</main>
+<script src="../idlelock.js" defer></script>
+</body>
+</html>

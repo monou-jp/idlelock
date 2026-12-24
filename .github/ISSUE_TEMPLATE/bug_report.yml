@@ -1,0 +1,40 @@
+name: 不具合の報告
+description: 思ったとおりに動かないとき
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        セキュリティに関わる問題は、ここではなく [SECURITY.md](https://github.com/monou-jp/idlelock/blob/main/SECURITY.md) の方法で知らせてください。
+  - type: input
+    id: version
+    attributes:
+      label: IdleLock の版
+      description: ブラウザのコンソールで `IdleLock.version` を実行すると分かります
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: ブラウザと版
+      placeholder: Chrome 131 / Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した動き
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 再現の手順・最小の HTML
+      render: html

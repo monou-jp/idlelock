@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 説明とデモ
+    url: https://monou-jp.github.io/idlelock/
+    about: 使い方や指定できる項目は、こちらにまとめています
+  - name: セキュリティの問題の報告
+    url: https://github.com/monou-jp/idlelock/security/advisories/new
+    about: 脆弱性は、公開の Issue ではなくこちらから知らせてください

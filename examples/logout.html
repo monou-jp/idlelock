@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会計 - 見本</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- 20秒操作がなければ、#logout のフォームを POST してログアウトする -->
+<body data-idlelock="20" data-idlelock-warn="10" data-idlelock-mode="logout" data-idlelock-logout-form="#logout">
+<header class="app"><p><strong>会計</strong>（見本）</p>
+  <form id="logout" method="post" action="/api/logout"><button type="submit">ログアウト</button></form>
+</header>
+<main>
+<h1>会計待ち</h1>
+<p>20秒なにも操作しないと、画面を隠してからログアウトします（<code>/api/logout</code> にフォームを送ります）。</p>
+<div class="note">この見本は <code>npm start</code> で起動したサーバで開いてください。</div>
+<p><a href="index.html">見本の一覧に戻る</a></p>
+</main>
+<script src="../idlelock.js" defer></script>
+</body>
+</html>
